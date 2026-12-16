@@ -1,0 +1,137 @@
+—
+it'?s (worth|important to) not(e|ing)
+when it comes to
+at its core
+at the end of the day
+this is where .{1,30} comes in
+let'?s (break (it|this) down|explore|dive|unpack)
+now let'?s turn to
+moving on to
+here'?s where it gets
+here'?s the thing
+great question
+i love that you asked
+cannot be overstated
+reflecting a broader trend|marking a significant shift
+in today'?s (rapidly|fast)
+worth (talking about|asking|a look|considering|exploring|examining|sitting with|noting)
+\bsit(ting)? with (that|this|it)\b
+(this|that|it) (really )?matters
+\bthe point is\b
+the right (question|way|tool|answer|time)
+the honest version|\bhonestly\b
+(keep|keeps|kept) (coming back to|coming up|arriving at|running into|noticing|landing)
+where i (keep )?land(ed)?
+i didn'?t (set out|plan|expect)
+surprised me (the )?most
+\bstruck me\b
+(stuck|stayed) with me
+(hit|struck) a (nerve|chord)
+can'?t stop thinking about
+(the thing|what) (that )?got (me|to me)
+brings (me|us) back to
+the best thing you can do
+(pays off|helps) (the )?most
+the whole (game|point|ballgame)
+the only thing that matter
+(hits|lands|strikes) (the )?hardest
+nobody (asks|talks about|is doing|plans for|says)
+everyone does
+\bmost people\b
+seen this (movie|one) before
+\bdelv(e|es|ing)\b
+\bdive into\b|deep dive
+\bleverag(e|es|ed|ing)\b
+\bunpack
+double-click on
+\blean(ing|s)? into\b
+\bnavigat(e|es|ing)\b
+\blandscape\b
+\brealm\b
+\b(robust|seamless(ly)?|intricate|holistic)\b
+\b(transformative|game-?chang(er|ing)|groundbreaking|cutting-edge|paradigm shift)\b
+\bpivotal\b
+\bunderscor(e|es|ing)\b
+\bfoster(s|ing)?\b
+sheds? light on
+paves? the way
+testament to
+\bharness(es|ing)?\b
+throughline
+lessons learned
+key takeaways
+pressure-test|right-size|north star|strategic imperative
+load-bearing
+\bsubstrate\b
+earns? its keep
+heavy lifting|doing the work
+(not just|not only) .{1,60}(but|it'?s)
+this isn'?t about
+\bno [a-z]+\. no [a-z]+\.
+wichtig zu (beachten|betonen)
+sei darauf hingewiesen
+erwähnenswert
+wenn es um .{1,40} geht
+im hinblick auf
+mit blick auf
+\bim kern\b
+letztendlich
+am ende des tages
+kommt .{1,30} ins spiel
+lasst? uns (das |gemeinsam )?(aufschlüsseln|eintauchen|anschauen|einen blick)
+schauen wir uns
+jetzt wird('?s| es) spannend
+genau (hier|da) liegt
+(gute|spannende) frage
+nicht genug betonen
+schnelllebig|in zeiten von
+erreicht (dich|sie|euch) gut
+gerne zur verfügung
+das (spannende|beste|interessante) daran
+besonders (interessant|spannend) ist
+genau darauf kommt es an
+\bder punkt ist\b
+worum es eigentlich geht
+ehrlich gesagt|hand aufs herz|ganz ehrlich
+lässt mich nicht los|nicht loslässt
+immer wieder (nachdenken|auffällt|lande|zurück)
+ich hatte nicht vor
+nicht erwartet hatte
+am meisten überrascht
+hängen geblieben
+nachhaltig geprägt
+und das ist (okay|ok|gut so)
+das beste, was (du|sie|ihr) tun
+wichtigste(n)? hebel
+das einzige, was zählt
+worüber niemand spricht
+keiner (sagt|spricht)
+die meisten menschen
+das kennen wir (doch )?alle
+eintauchen
+beleucht(en|et)
+unterstreich(t|en)
+zeugt von
+ebnet den weg
+(entscheidende|zentrale|maßgebliche) rolle
+maßgeblich|essenziell|unerlässlich
+navigier
+landschaft
+nahtlos|ganzheitlich|vielschichtig
+bahnbrechend|revolutionär|transformativ|paradigmenwechsel
+zunutze machen
+leverag
+challeng
+\balign
+learnings
+einzahl(en|t) auf|zahlt .{0,30}auf .{1,40} ein\b
+\babholen\b
+\bimpact\b
+mindset
+nordstern
+\bcommitt
+on the same page
+(nicht nur|nicht um) .{1,60}sondern
+kein [a-zäöüß]+\. kein
+zudem|darüber hinaus|des weiteren|nicht zuletzt
+spoiler:

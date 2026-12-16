@@ -59,6 +59,12 @@
       "license": "MIT"
     },
     {
+      "name": "natural-writing",
+      "description": "Write and edit English and German prose so it reads like a person wrote it, not a model: scans drafts for AI tells (contrast frames, staccato, announced structure, fake reflection, crowned superlatives, buzzwords, em dashes, emoji lists) and replaces them with the plain version. Covers LinkedIn posts, business emails, Slack/Discord messages, handouts, blog posts, PR descriptions and documentation prose. Use whenever the user asks to write, draft, rewrite, polish or proofread a text for other people to read, or says \"write a LinkedIn post\", \"draft an email\", \"make this sound less like AI\", \"deslop this\", \"humanize this\", \"remove AI phrases\", \"check my text for AI tells\", or German \"schreib einen LinkedIn-Post\", \"formulier die Mail\", \"klingt zu sehr nach KI\", \"mach das natürlicher\", \"überarbeite den Text\", \"prüf den Text auf KI-Floskeln\", \"schreib das menschlicher\". DO NOT trigger for code, commit messages or translations without a writing goal.",
+      "path": "skills/natural-writing",
+      "license": "MIT"
+    },
+    {
       "name": "obsidian",
       "description": "Obsidian vault access via Local REST API using curl — read, search, create, or update notes in the knowledge base. Trigger on ANY of these: user mentions \"obsidian\", \"vault\", \"knowledge base\", \"my notes\", or \"note\" in a save/lookup context; user asks to \"save\", \"persist\", \"document\", \"note down\", or \"look up\" information; phrases like \"note this down\", \"add this to my knowledge base\", \"search my notes\", \"check if I have notes on X\", \"create a note\"; CLAUDE.md says to search or store in Obsidian before/after tasks — do it proactively; starting a task where prior context might exist → search first; mid-task discovery of a non-obvious insight, gotcha, root cause, or workaround → save it; finishing a task with decisions or learnings worth remembering → persist it; something written to CLAUDE.md or project docs → also save it for cross-project search.",
       "path": "skills/obsidian",
