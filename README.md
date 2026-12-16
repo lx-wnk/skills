@@ -77,6 +77,7 @@ Prefer to be explicit? Every skill is also a slash command: `/branch-review`.
 
 | Skill | Description | Invoke |
 | --- | --- | --- |
+| [natural-writing](skills/natural-writing/SKILL.md) | Write and edit EN/DE prose without AI tells — contrast frames, staccato, buzzwords, business Denglisch; grep scan plus structural checklist | `/natural-writing [text, file path, or writing task]` |
 | [obsidian](skills/obsidian/SKILL.md) | Obsidian vault access via Local REST API — read, search, create, update notes | `/obsidian [search query or note path]` |
 | [session-handoff](skills/session-handoff/SKILL.md) | Generate a structured `outputs/handoffs/latest.md` at the end of a session — changes, decisions, next steps; rotates the previous handoff to a dated archive | `/session-handoff [focus topics or time hint]` |
 | [tech-gazette](skills/tech-gazette/SKILL.md) | Generate a daily or weekly tech news briefing as a self-contained HTML newspaper | `/tech-gazette [--daily\|--weekly] [customers]` |
