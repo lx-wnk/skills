@@ -29,7 +29,7 @@ Before starting, verify this is a valid target:
 ls .agent-context/.agent-context-version 2>/dev/null
 ```
 
-- If the file **exists**: STOP. Tell the user Agent-Context is already initialized and suggest using the `update` skill instead.
+- If the file **exists**: STOP. Tell the user Agent-Context is already initialized and suggest `/agent-context-update` instead.
 - If the file **does not exist**: proceed with setup.
 
 ## Setup
@@ -69,3 +69,8 @@ Report what was created:
 - Tech stack discovered
 - Any TODO placeholders that still need manual input
 - Remind user that project-owned files are theirs to customize
+
+## Related skills
+
+- [`/agent-context-update`](../agent-context-update/SKILL.md) — refresh the shared files of an already-initialized project.
+- [`/session-handoff`](../session-handoff/SKILL.md) — capture end-of-session state for the next session.

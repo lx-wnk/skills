@@ -4,7 +4,7 @@ license: MIT
 description: 'Review MULTIPLE open pull requests in one pass — discovers the open PRs (or the ones you name), runs `/branch-review` per PR in an isolated git worktree, and archives every report to `outputs/reviews/YYYYMMDD-<branch>.md` with a fixed/not-fixed flag plus a roll-up index. Optional `--apply-fixes` is forwarded to each per-PR review; design decisions from all PRs are batched and escalated once at the end. Use for "review my PRs", "check the open PRs", "review all open pull requests", "fix PR issues", "PR fleet review", "audit the open PRs", or German "review meine PRs", "check die offenen PRs", "alle PRs prüfen", "PRs reviewen und fixen", "offene Pull Requests durchgehen". DO NOT trigger for a single diff on the branch you already have checked out — use /branch-review. DO NOT trigger for a whole-repo audit without PR context — use /full-project-review.'
 user-invocable: true
 argument-hint: "[PR numbers, empty = all open] [--apply-fixes] [--no-simplify] [--parallel N (default 3)] [--include-drafts]"
-allowed-tools: "Bash(gh *) Bash(git *) Bash(date *) Bash(mkdir *) Bash(mv *) Bash(test *) Bash(ls *) Bash(basename *) Bash(npm *) Bash(composer *) Bash(pip *) Read Write Edit"
+allowed-tools: "Bash(gh *) Bash(git *) Bash(date *) Bash(mkdir *) Bash(mv *) Bash(test *) Bash(ls *) Bash(basename *) Bash(npm *) Bash(composer *) Bash(pip *) Read Write Edit Agent Skill"
 ---
 
 # Review and Fix (PR Fleet)

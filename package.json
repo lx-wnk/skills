@@ -1,6 +1,9 @@
 {
   "name": "skills",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "prettier": "prettier --check .",
     "prettier:fix": "prettier --write .",

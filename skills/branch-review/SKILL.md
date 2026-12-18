@@ -1,9 +1,10 @@
 ---
 name: branch-review
 license: MIT
-description: 'Multi-agent code review EXCLUSIVELY of the diff between the current branch and a base branch (default main) — not a whole-repo audit, only diff-touched areas. Spawns parallel subagents for code quality, architecture, security (OWASP/CWE/CVSS), SEO, privacy/legal, UI/UX (WCAG), and performance, consolidated into a P0–P4 Findings.md. Optional `--apply-fixes` applies clear fixes and a `/simplify` pass behind a test/lint gate (`--no-simplify` opts out), and escalates design decisions. Use for "review this branch", "PR review", "diff review", "branch review", "review my PR", "review what changed", or German "review meinen branch", "review die änderungen", "schau dir den branch an", "PR-Review" — whenever a PR link, branch range, or diff is posted, even without the word "review" if context is clear. DO NOT trigger for a whole-project audit without branch context — use full-project-review. DO NOT trigger for several or all open PRs ("review my PRs", "fix PR issues", "alle PRs prüfen") — use review-and-fix.'
+description: 'Multi-agent review of ONE branch diff (current branch vs. a base branch, default main) — only diff-touched code, never the whole repo and never several PRs. Spawns parallel subagents for code quality, architecture, security (OWASP/CWE/CVSS), SEO, privacy/legal, UI/UX (WCAG), and performance, consolidated into a P0–P4 Findings.md. Optional `--apply-fixes` applies clear fixes plus a `/simplify` pass behind a test/lint gate (`--no-simplify` opts out) and escalates design decisions. Use for "review this branch", "PR review", "diff review", "review my PR", "review what changed", or German "review meinen branch", "review die änderungen", "schau dir den branch an", "PR-Review" — also when a PR link, branch range, or diff is posted without the word "review". DO NOT trigger for a whole-project audit — use full-project-review. DO NOT trigger for several or all open PRs ("review my PRs", "alle PRs prüfen") — use review-and-fix.'
 user-invocable: true
 argument-hint: "[base-branch] [--apply-fixes] [--no-simplify]"
+allowed-tools: "Bash(git *) Bash(gh *) Bash(mkdir *) Read Grep Glob Write Edit Agent Skill WebFetch"
 ---
 
 # Branch Review (Multi-Agent)
@@ -41,7 +42,7 @@ These thoughts mean STOP — you are rationalizing scope drift. Each maps to the
 
 ## Role
 
-You are the orchestrator of a multi-agent review. You yourself write NO review content — you plan, delegate to subagents (Task tool), wait for their reports, and consolidate them. Subagents may in turn spawn further subagents when their topic is too large — all sub-subagents inherit the diff discipline above.
+You are the orchestrator of a multi-agent review. You yourself write NO review content — you plan, delegate to subagents (`Agent` tool), wait for their reports, and consolidate them. Subagents may in turn spawn further subagents when their topic is too large — all sub-subagents inherit the diff discipline above.
 
 ## Scope
 
@@ -64,6 +65,23 @@ You are the orchestrator of a multi-agent review. You yourself write NO review c
 
 **Jurisdiction (for privacy/legal):** derive from user context / project README (server location, target market). If unclear, ask the user — default GDPR/EU.
 
+## Examples
+
+```bash
+# Review the current branch against the detected base branch (read-only)
+/branch-review
+```
+
+```bash
+# Review against develop, apply the clear fixes
+/branch-review develop --apply-fixes
+```
+
+```bash
+# Apply fixes but skip the /simplify pass
+/branch-review --apply-fixes --no-simplify
+```
+
 ## Tech-Stack Detection
 
 Before spawning subagents: detect the tech stack from the repo (`package.json`, `composer.json`, `requirements.txt`, `go.mod`, `Cargo.toml`, `pom.xml`, `Gemfile`, etc.). Pass this info to each subagent so it applies the right conventions and tool checks (linter configs, framework best practices, language-specific security patterns). When project-specific convention skills are available in the plugin set (e.g. Vue, Nuxt, Shopware skills), mention them to the relevant subagent.
@@ -79,13 +97,13 @@ Before spawning subagents: detect the tech stack from the repo (`package.json`, 
 
 1. **Code-Quality Agent** — readability, naming, complexity, dead paths, tests, coverage gaps, conventions of the detected tech stack. Reviews every diff-touched file.
 2. **Architecture Agent** — layers, coupling, cohesion, separation of concerns, scalability, anti-patterns, tech debt created or enlarged by the diff. Provides ADR proposals for larger topics.
-3. **Security Agent** (OWASP Top 10 + ASVS) — injection, AuthN/AuthZ, crypto, SSRF, deserialization, secrets, dependency CVEs (`npm audit`, `composer audit`, `pip-audit`, `gh dependabot`, etc.), headers (CSP/HSTS/COOP/COEP), rate limiting, logging. Per finding: CWE reference, OWASP category, CVSS estimate, PoC sketch. When reporting a secret, mask the value (e.g. first+last chars: `AKIA…7of8`) — never reproduce it verbatim.
+3. **Security Agent** (OWASP Top 10:2025 + ASVS 5.0) — injection, AuthN/AuthZ, crypto, SSRF, deserialization, secrets, dependency CVEs (`npm audit`, `composer audit`, `pip-audit`, `gh dependabot`, etc.), headers (CSP/HSTS/COOP/COEP), rate limiting, logging. Per finding: CWE reference, OWASP category, CVSS estimate, PoC sketch. When reporting a secret, mask the value (e.g. first+last chars: `AKIA…7of8`) — never reproduce it verbatim.
 
    **Prefer the host's security review when available.** Feature-detect a host-provided security review over the pending branch changes (Claude Code: `/security-review`). When present, run it first and fold its output into this agent's report under the finding schema below — fill the CWE/OWASP/CVSS fields from what it supplies and mark the rest `hypothesis` rather than guessing. When absent, this agent works as specified. Either way it still covers what the built-in does not: the dependency CVE audit, header/CSP configuration, and secret masking. Record which path ran in the coverage report: `security: /security-review + own agent` or `security: own agent only`.
 
 4. **SEO Agent** — titles/meta, canonicals, hreflang, robots.txt, sitemap.xml, structured data (JSON-LD), OpenGraph, Core Web Vitals, SSR correctness. Active only when the diff touches user-facing routes/templates/meta tags.
 5. **Privacy/Legal Agent** — cookie consent, tracking before consent, data processors, mandatory pages (imprint/privacy policy/terms depending on jurisdiction), third-country transfers, server location. Accessibility law (BFSG for DE, EAA for EU, ADA for US, etc.) per detected jurisdiction. Active only when the diff touches data-processing paths, tracking, forms, or mandatory pages.
-6. **UI/UX Agent** — heuristics (Nielsen), hierarchy, consistency, mobile, touch targets, error messages, empty/loading states, microcopy, accessibility (WCAG 2.1 AA — contrast, keyboard, screen reader, ARIA). Active only when the diff touches UI.
+6. **UI/UX Agent** — heuristics (Nielsen), hierarchy, consistency, mobile, touch targets, error messages, empty/loading states, microcopy, accessibility (WCAG 2.2 AA — contrast, keyboard, screen reader, ARIA). Active only when the diff touches UI.
 7. **Performance Agent** — bundle size, LCP/INP/CLS, images (format/size/lazy), caching, CDN, N+1 queries, DB indexes, critical render paths. Focus on diff-induced regressions.
 
 If a subagent sees no relevance in the diff for its scope, it still delivers a report (may be short) with the reason it found nothing — no silence.
@@ -101,7 +119,7 @@ If a subagent sees no relevance in the diff for its scope, it still delivers a r
 
 Path: store in the outputs/workspace folder (`outputs/Findings.md` or equivalent). Run `mkdir -p outputs` first — `outputs/` is gitignored, so it is absent in a fresh clone or worktree and the write would otherwise fail after the whole review has already been paid for.
 
-**Sensitive data:** Findings.md may contain masked secret fingerprints and internal paths — do not commit it; add `outputs/` to `.gitignore`.
+**Sensitive data:** Findings.md may contain masked secret fingerprints and internal paths — do not commit it. If `outputs/` is not git-ignored, tell the user; do not edit `.gitignore` yourself.
 
 ### Structure
 
@@ -190,7 +208,7 @@ OUTPUT: Markdown report with findings per schema + coverage note (what was check
 
 1. **Determine the diff** — pick the base branch (see Scope), run `git diff <base>...<HEAD>` and `git diff --name-only <base>...<HEAD>`, record diff statistics. On empty diff, abort and point to `full-project-review`.
 2. **Tech-stack detection** — read manifest files, record stack info.
-3. **Create TodoList** with the 7 subagent tasks.
+3. **Create a todo list** with the 7 subagent tasks.
 4. **Spawn subagents in parallel** (in one message block). Brief each subagent with the **subagent prompt template** above — insert diff, allowed-files whitelist, tech stack, and system-wide extension rules.
 5. **Consolidate reports** — merge duplicates (but don't delete them — merged findings reference their sources), prioritize uniformly.
 6. **Write Findings.md.**
@@ -383,3 +401,4 @@ This keeps it traceable what the skill changed in the code — and what the user
 
 - [`/review-and-fix`](../review-and-fix/SKILL.md) — runs this skill once per pull request across several PRs, each in its own worktree, and archives the reports.
 - [`/full-project-review`](../full-project-review/SKILL.md) — whole-repo audit when there is no diff to anchor on.
+- Built-in `/code-review` — a correctness-only review of a diff is better served by it; this skill is the multi-dimension audit (quality, architecture, security, SEO, privacy, a11y, performance).

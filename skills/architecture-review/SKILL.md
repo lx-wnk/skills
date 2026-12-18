@@ -179,3 +179,9 @@ Output in the user's language. Structure:
 - **Prioritize.** Not every boundary leak is critical — severity matters more than count.
 - **Fallback, don't block.** Missing ADRs or context layers → infer intent from code layout.
 - **Ignore style.** Linters and formatters own that territory.
+
+## Related skills
+
+- [`/architecture-design`](../architecture-design/SKILL.md) — design or revise the structure after findings.
+- [`/component-review`](../component-review/SKILL.md) — class- and method-level design review.
+- [`/branch-review`](../branch-review/SKILL.md) — multi-dimension review of a branch diff, architecture included.

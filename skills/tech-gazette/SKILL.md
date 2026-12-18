@@ -4,7 +4,7 @@ license: MIT
 description: 'Generate a Tech Gazette as a self-contained HTML file covering 18+ topic areas relevant to Software Architects and Lead Developers working in Shopware/E-Commerce agencies. Supports daily and weekly editions. Use this skill whenever the user asks to create a tech gazette, generate a tech briefing, write a tech newspaper, or says things like "tech gazette", "Gazette erstellen", "daily tech news", "weekly tech news", "Tech-Briefing", "tägliche Gazette", "wöchentliche Gazette".'
 user-invocable: true
 argument-hint: '"--daily|--weekly --topics ''Topic1: search terms; Topic2: search terms'' --customers ''customer1.de: Stack. Wettbewerber: x.de | customer2.de: ...''"'
-allowed-tools: "Read Write WebSearch WebFetch Agent"
+allowed-tools: "Bash(mkdir *) Read Write WebSearch WebFetch Agent"
 ---
 
 # Tech Gazette Generator
@@ -20,7 +20,7 @@ Parse `$ARGUMENTS` for:
 3. **Customers** (optional, via `--customers`): customer definitions separated by `|`
 
 ```
---weekly --topics "Rust: Rust language release news; WebAssembly: WASM runtime browser news" --customers "shop.de: Shopware 6.6. Wettbewerber: x.de | other.de: ..."
+--weekly --topics "Rust: Rust language release news; WebAssembly: WASM runtime browser news" --customers "shop.de: Shopware 6.7. Wettbewerber: x.de | other.de: ..."
 ```
 
 If no frequency flag is provided, default to `--weekly`. If no customers are provided, skip the Customer Radar section entirely.
@@ -44,7 +44,7 @@ If no frequency flag is provided, default to `--weekly`. If no customers are pro
 | **Monats-Kontext** | Skip | Yes |
 | **Layout variety** | Simpler (prefer B, C, F) | Full rotation (A-G) |
 | **Masthead tagline** | "Daily Tech Intelligence for Software Architects" | "Weekly Tech Intelligence for Software Architects" |
-| **Edition label** | "Tagesausgabe · {date}" | "Ausgabe XX/2026" |
+| **Edition label** | "Tagesausgabe · {date}" | "Ausgabe XX/{YEAR}" (XX = calendar week) |
 
 ## Examples
 
@@ -62,7 +62,7 @@ If no frequency flag is provided, default to `--weekly`. If no customers are pro
 /tech-gazette --weekly --topics "+Rust: Rust lang news; WebAssembly: WASM runtime browser news"
 
 # Everything combined
-/tech-gazette --daily --topics "+Kubernetes: K8s release news" --customers "shop.de: Shopware 6.6, PHP 8.3. Wettbewerber: competitor.de"
+/tech-gazette --daily --topics "+Kubernetes: K8s release news" --customers "shop.de: Shopware 6.7, PHP 8.3. Wettbewerber: competitor.de"
 ```
 
 ## Step 1: Research (parallel WebSearch)
@@ -114,7 +114,7 @@ Also `WebFetch` each customer's shop URL for live findings.
 
 ## Step 2: Build the HTML file
 
-**Language:** German
+**Language:** the language of the user's request (English request → English gazette, German request → German gazette). Translate the template's visible labels (edition label, section titles such as Monats-Kontext) to match; keep CSS class names and HTML structure unchanged.
 
 **Filename:** `tech-gazette-daily-{YYYY-MM-DD}.html` or `tech-gazette-weekly-{YYYY-MM-DD}.html` (based on frequency)
 
@@ -181,6 +181,11 @@ Each customer card includes: header with status, market overview stats, competit
 
 ## Step 3: Write and verify
 
-1. Write the HTML file to the current directory
+1. Create the directory with `mkdir -p outputs` and write the HTML file to `outputs/<filename>`; if that file already exists, ask before overwriting
 2. Verify the file is valid HTML and self-contained
-3. Report: filename, number of articles, topics covered (default + custom), customer radars included
+3. Report: file path, number of articles, topics covered (default + custom), customer radars included
+
+## Related skills
+
+- [`/natural-writing`](../natural-writing/SKILL.md) — tighten the article copy so it does not read machine-written.
+- [`/obsidian`](../obsidian/SKILL.md) — on request, store noteworthy items in the user's knowledge base.

@@ -166,3 +166,8 @@ Report in the user's language:
 - **Research, don't guess.** Fetch current framework docs when the version matters.
 - **YAGNI.** Don't design for hypothetical future extensions. One concrete use case is enough.
 - **Diagrams optional.** Only include one if a sentence wouldn't be clearer.
+
+## Related skills
+
+- [`/component-review`](../component-review/SKILL.md) — review an existing component's class design.
+- [`/architecture-design`](../architecture-design/SKILL.md) — system-level structure around the component.
