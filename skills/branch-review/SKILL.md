@@ -93,6 +93,23 @@ Before spawning subagents: detect the tech stack from the repo (`package.json`, 
 - If a subagent cannot inspect a file/module: list it explicitly as "not covered" — no silent gaps.
 - Every finding MUST be justified. Unjustified entries are not allowed — mark as hypothesis instead of citing without evidence.
 
+## Specialist Review Skills
+
+Before spawning the team, inventory the review skills this session can run and route each to the dimension agent it belongs to. The agent runs the skill on the diff scope (e.g. `/architecture-review branch <branch>`) through the Skill tool, read-only, and folds its findings into its own report under the finding schema below. The team roles stay mandatory either way; the skills deepen them, they do not replace them.
+
+| Dimension    | Skills to look for                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------------ |
+| Code quality | `/component-review`, built-in `/code-review` (correctness of the diff)                           |
+| Architecture | `/architecture-review`                                                                           |
+| Security     | built-in `/security-review` (see the Security Agent)                                             |
+| UI/UX        | installed accessibility or design review skills (e.g. `accessibility-review`, `design-critique`) |
+| SEO          | installed SEO audit skills (e.g. `seo-audit`)                                                    |
+| Performance  | installed performance review skills                                                              |
+
+- **Discover, don't assume.** Use the skill list the host shows (plugin skills appear as `plugin:skill`). Route any other installed skill whose name or description says it reviews or audits code, a diff, security, accessibility, performance or SEO to the closest dimension. Skip orchestrators (`/branch-review`, `/full-project-review`, `/review-and-fix`) and skills that are not reviews of the code (`/oss-readiness`, `/sparring`).
+- **Read-only.** Never pass flags that edit files or post comments (no `--fix`, `--comment`, `--apply-fixes`). Fixes happen only in this skill's own `--apply-fixes` phase.
+- **Account for every skill.** Add a "Review skills" table to the Coverage Report: skill, dimension, `ran` / `skipped: not installed` / `skipped: not relevant to the diff` / `failed: <reason>`. A host without a skill list gets one line: `review skills: none discoverable`.
+
 ## Subagent Team (at minimum these roles, spawn in parallel)
 
 1. **Code-Quality Agent** — readability, naming, complexity, dead paths, tests, coverage gaps, conventions of the detected tech stack. Reviews every diff-touched file.

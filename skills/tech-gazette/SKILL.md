@@ -5,6 +5,7 @@ description: 'Generate a Tech Gazette as a self-contained HTML file covering 18+
 user-invocable: true
 argument-hint: '"--daily|--weekly --topics ''Topic1: search terms; Topic2: search terms'' --customers ''customer1.de: Stack. Wettbewerber: x.de | customer2.de: ...''"'
 allowed-tools: "Bash(mkdir *) Read Write WebSearch WebFetch Agent"
+disable-model-invocation: true
 ---
 
 # Tech Gazette Generator
