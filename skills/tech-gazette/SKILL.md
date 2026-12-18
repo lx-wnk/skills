@@ -53,7 +53,7 @@ If no frequency flag is provided, default to `--weekly`. If no customers are pro
 /tech-gazette
 
 # Daily edition with customers
-/tech-gazette --daily --customers "babyone.de: Shopware 6.6, PHP 8.2, ScaleCommerce, Adyen. Wettbewerber: babywalz.de, windeln.de | more-and-more.de: Shopware 6.6, PHP 8.3, Headless React. Wettbewerber: gerry-weber.de"
+/tech-gazette --daily --customers "example-shop.de: Shopware 6.7, PHP 8.3, Adyen. Wettbewerber: competitor-a.de, competitor-b.de | example-fashion.de: Shopware 6.7, Headless React. Wettbewerber: competitor-c.de"
 
 # Custom topics only (replaces default 18)
 /tech-gazette --topics "Rust: Rust language release news; Go: Golang news updates; Zig: Zig language compiler news"
@@ -122,8 +122,8 @@ Also `WebFetch` each customer's shop URL for live findings.
 
 Read the CSS and HTML templates from this skill's directory:
 
-- `skills/tech-gazette/template.css` — copy VERBATIM into `<style>` block
-- `skills/tech-gazette/template.html` — use as structural reference for HTML classes and layout patterns
+- `template.css` (next to this SKILL.md; `${CLAUDE_SKILL_DIR}/template.css` in Claude Code) — copy VERBATIM into `<style>` block
+- `template.html` (next to this SKILL.md; `${CLAUDE_SKILL_DIR}/template.html` in Claude Code) — use as structural reference for HTML classes and layout patterns
 
 **CRITICAL:** Use the EXACT CSS and HTML classes from the templates. Do NOT invent custom CSS, classes, or layout systems.
 
