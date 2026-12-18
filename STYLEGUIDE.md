@@ -42,6 +42,11 @@ allowed-tools: "Bash(git *) Read Edit"
 - If the skill is user-invocable (`user-invocable` defaults to `true`), `argument-hint` is required — even if the skill takes no arguments (then write `""`).
 - The hint is a _hint_, not a contract: it must accept reasonable variations (e.g. a numeric PR ID and a branch name in the same slot if both are valid). Document any positional/flag mix in the body.
 
+### `disable-model-invocation`
+
+- Set `true` on heavy skills that fan out many agents or write reports, so they run only when the user types `/skill-name` (Claude Code; other agents ignore the field). Current set: `review-and-fix`, `full-project-review`, `oss-readiness`, `tech-gazette`, `agent-context-init`, `agent-context-update`.
+- Never set it on a skill that another skill invokes through the Skill tool: the call would be refused. `branch-review` (run by `review-and-fix`) and `architecture-review` / `component-review` (routed by the review skills) stay model-invocable.
+
 ### `allowed-tools`
 
 Granularity rule: prefer **wildcards within a tool family** over per-subcommand entries.

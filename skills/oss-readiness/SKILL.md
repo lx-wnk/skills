@@ -8,6 +8,7 @@ description: >-
 user-invocable: true
 argument-hint: "[path] [--apply-fixes]"
 allowed-tools: "Bash(git *) Bash(gh *) Bash(mkdir *) Bash(command *) Read Write Edit Glob Grep Agent WebFetch"
+disable-model-invocation: true
 ---
 
 # OSS Readiness

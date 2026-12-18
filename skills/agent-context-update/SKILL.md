@@ -5,6 +5,7 @@ description: 'Update Agent-Context to the latest version — refreshes shared in
 user-invocable: true
 argument-hint: "[release tag, e.g. v0.8.1, or leave empty for latest]"
 allowed-tools: "Bash(gh *) Bash(curl *) Read Write WebFetch Agent"
+disable-model-invocation: true
 ---
 
 # Update Agent-Context

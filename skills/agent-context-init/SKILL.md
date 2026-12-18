@@ -5,6 +5,7 @@ description: 'Initialize Agent-Context in the current project — sets up the la
 user-invocable: true
 argument-hint: "[release tag, e.g. v0.8.1, or leave empty for latest]"
 allowed-tools: "Bash(gh *) Bash(curl *) Read Write WebFetch Agent"
+disable-model-invocation: true
 ---
 
 # Initialize Agent-Context

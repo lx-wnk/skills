@@ -20,6 +20,7 @@ Required frontmatter fields:
 Optional frontmatter fields:
 
 - `user-invocable` — defaults to `true` (callable via `/skill-name`); set `false` to hide the skill from the `/` menu
+- `disable-model-invocation` — set `true` for heavy skills that should run only when the user types `/skill-name` (Claude Code; other agents ignore it). Never set it on a skill another skill invokes (e.g. `branch-review`, run by `review-and-fix`; `architecture-review` / `component-review`, routed by the review skills)
 
 ## Language
 
