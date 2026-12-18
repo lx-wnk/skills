@@ -22,7 +22,7 @@ The set is versioned together at the repo level (one git tag), not per skill. Do
 | Artifact | Role |
 | --- | --- |
 | `skills.json` | Authoritative, machine-readable manifest (name, description, path, license per skill + repo version). **Committed.** |
-| Git tags `vX.Y.Z` | The version source. Consumers pin a release, e.g. `npx skills add lx-wnk/skills@v0.4.0`. |
+| Git tags `vX.Y.Z` | The version source. Consumers pin a release, e.g. `npx skills add lx-wnk/skills@v0.5.0`. |
 | `outputs/index.md` | Agent-Context `skills/index.md` format. Generated on demand. |
 | `outputs/skills-lock.json` | Agent-Dashboard lock. Generated on demand. |
 
