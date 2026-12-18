@@ -25,7 +25,7 @@ npx skills add lx-wnk/skills
 npx skills add lx-wnk/skills@branch-review
 
 # pin a release
-npx skills add lx-wnk/skills@v0.4.0
+npx skills add lx-wnk/skills@v0.5.0
 ```
 
 ## Quick example
