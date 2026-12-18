@@ -7,7 +7,7 @@ description: >-
 
 user-invocable: true
 argument-hint: "[focus topics or time hint, e.g. 'Focus: Auth refactoring' or 'since Monday']"
-allowed-tools: "Bash(git *) Bash(date *) Bash(basename *) Bash(mkdir *) Bash(mv *) Bash(test *) Bash(ls *) Read Write Edit"
+allowed-tools: "Bash(git *) Bash(gh *) Bash(date *) Bash(basename *) Bash(mkdir *) Bash(mv *) Bash(test *) Bash(ls *) Read Write Edit"
 ---
 
 # Session Handoff

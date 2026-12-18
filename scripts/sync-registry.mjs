@@ -27,6 +27,7 @@ const SKILLS_DIR = join(ROOT, "skills");
 const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/; // lowercase, hyphens, no leading/trailing/double hyphen
 const NAME_MAX = 64;
 const DESC_MAX = 1024;
+const DESC_WARN = 950; // soft limit: long descriptions get shortened in agent skill listings
 const INDEX_DESC_MAX = 160; // max chars for a description cell in the generated index.md
 
 const args = process.argv.slice(2);
@@ -105,6 +106,32 @@ function firstSentence(desc) {
   return cut.length > INDEX_DESC_MAX ? cut.slice(0, INDEX_DESC_MAX - 1).trimEnd() + "…" : cut;
 }
 
+// Every relative Markdown link in SKILL.md and references/*.md must resolve to a local file.
+// Fenced code blocks and inline code are skipped — they hold example snippets, not links.
+function brokenLinks(file) {
+  const broken = [];
+  let fence = null; // opening marker of the current fenced block, e.g. "```" or "````"
+  readFileSync(file, "utf8")
+    .split("\n")
+    .forEach((line, i) => {
+      const f = line.match(/^\s*(`{3,}|~{3,})/);
+      if (f) {
+        if (!fence) fence = f[1];
+        else if (f[1][0] === fence[0] && f[1].length >= fence.length) fence = null;
+        return;
+      }
+      if (fence) return;
+      for (const m of line.replace(/`[^`]*`/g, "").matchAll(/\]\(([^)\s]+)[^)]*\)/g)) {
+        if (/^([a-z][a-z0-9+.-]*:|[#/<])/i.test(m[1])) continue; // URL scheme, anchor, root-absolute
+        const target = m[1].split(/[#?]/)[0];
+        if (target && !existsSync(resolve(dirname(file), decodeURIComponent(target)))) {
+          broken.push(`${i + 1}: broken link '${m[1]}' (no such file)`);
+        }
+      }
+    });
+  return broken;
+}
+
 function loadSkills() {
   const dirs = readdirSync(SKILLS_DIR, { withFileTypes: true })
     .filter((d) => d.isDirectory())
@@ -112,6 +139,7 @@ function loadSkills() {
     .sort();
 
   const errors = [];
+  const warnings = [];
   const skills = [];
 
   for (const dir of dirs) {
@@ -141,17 +169,34 @@ function loadSkills() {
     if (!fm.description) errors.push(`${where}: missing required field 'description'`);
     else if (fm.description.length > DESC_MAX)
       errors.push(`${where}: description ${fm.description.length} chars exceeds ${DESC_MAX}`);
+    else if (fm.description.length > DESC_WARN)
+      warnings.push(
+        `${where}: description ${fm.description.length} chars exceeds ${DESC_WARN} — trim, listings get shortened`,
+      );
+    if (!fm["allowed-tools"]) errors.push(`${where}: missing required field 'allowed-tools'`);
+
+    const refsDir = join(SKILLS_DIR, dir, "references");
+    const mdFiles = [file].concat(
+      existsSync(refsDir)
+        ? readdirSync(refsDir)
+            .filter((f) => f.endsWith(".md"))
+            .map((f) => join(refsDir, f))
+        : [],
+    );
+    for (const md of mdFiles) {
+      for (const b of brokenLinks(md)) errors.push(`${rel(md)}:${b}`);
+    }
 
     skills.push({
       name: fm.name || dir,
       description: fm.description || "",
       path: `skills/${dir}`,
       license: fm.license || "MIT",
-      userInvocable: fm["user-invocable"] === "true", // parser emits strings only
+      userInvocable: fm["user-invocable"] !== "false", // optional, defaults to true; parser emits strings only
     });
   }
 
-  return { skills, errors };
+  return { skills, errors, warnings };
 }
 
 // The README "Available Skills" table is hand-maintained (not generated). Assert it
@@ -269,8 +314,10 @@ function checkDrift(manifest, indexMd, lock) {
 }
 
 function main() {
-  const { skills, errors } = loadSkills();
+  const { skills, errors, warnings } = loadSkills();
   const allErrors = errors.concat(checkReadmeTable(skills));
+
+  if (warnings.length) console.warn("! Warnings:\n" + warnings.map((w) => `  - ${w}`).join("\n"));
 
   if (allErrors.length) {
     console.error("✗ Conformance errors:\n" + allErrors.map((e) => `  - ${e}`).join("\n"));

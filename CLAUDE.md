@@ -13,10 +13,13 @@ Curated skills for AI coding agents, distributed via [skills.sh](https://skills.
 Required frontmatter fields:
 
 - `name` — skill identifier
-- `description` — when and why to use this skill; must be "pushy" with explicit trigger phrases (e.g. "Use when the user asks to...", "Make sure to use this skill whenever...")
-- `user-invocable` — set `true` if callable via `/skill-name`
-- `argument-hint` — hint for arguments when user-invocable
+- `description` — when and why to use this skill; must be "pushy" with explicit trigger phrases (e.g. "Use when the user asks to...", "Make sure to use this skill whenever..."). Front-load the key use case; at most 1024 characters (enforced), ideally ≤ 950
+- `argument-hint` — hint for arguments when user-invocable (write `""` if none)
 - `allowed-tools` — pre-approved tools the skill needs (e.g. `"Bash(gh *) Read Edit"`)
+
+Optional frontmatter fields:
+
+- `user-invocable` — defaults to `true` (callable via `/skill-name`); set `false` to hide the skill from the `/` menu
 
 ## Language
 

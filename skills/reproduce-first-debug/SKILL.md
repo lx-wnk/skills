@@ -2,7 +2,7 @@
 name: reproduce-first-debug
 license: MIT
 description: >-
-  Debug a defect under a hard reproduce-first gate — no hypothesis, code reading, or fix before a reproduction artifact fails. The reproduction is promoted to a permanent regression test, committed RED before the fix, then logged to a bug ledger. Uses local fixtures, never real ticket or production data. Use this skill when a defect lacks a confirmed root cause, or the user says "debug this", "fix this bug", "why is X broken", "this is failing", "the test is red", "investigate this error", "find the root cause", "debugge das", "warum geht das nicht", "das funktioniert nicht", "finde den Fehler", "such den Bug", "der Test ist rot", "Fehler analysieren". Also trigger when a stack trace, failing test output, or error log is pasted without a question. DO NOT trigger for a known cause where only the fix is wanted, for adding tests to working code, or for reviewing a diff — use `branch-review` for that. NOT for general debugging without the RED-repro-and-ledger gate — see `superpowers:systematic-debugging`.
+  Reproduce-first debugging of ONE defect — no hypothesis, code reading, or fix until a reproduction artifact fails on demand. The reproduction is promoted to a permanent regression test, committed RED before the fix, then logged to a bug ledger; uses local fixtures, never real ticket or production data. Use when the user explicitly asks for reproduce-first or regression-test-first debugging or a bug-ledger workflow, e.g. "reproduce first", "repro before fix", "write the failing test first", "regression test first", "bug ledger", or German "erst reproduzieren, dann fixen", "schreib erst den fehlschlagenden Test", "Regressionstest zuerst", "Bug-Ledger". DO NOT trigger for generic "debug this" / "this is failing" requests or pasted stack traces, a known cause where only the fix is wanted, adding tests to working code, or diff review (use branch-review). General debugging: `superpowers:systematic-debugging`.
 
 
 user-invocable: true
@@ -31,7 +31,7 @@ Does **not** cover: implementing features, reviewing diffs, performance profilin
 ```
 
 ```bash
-# Also triggers on a bare paste, with no question attached:
+# A pasted error works as the argument too:
 /reproduce-first-debug TypeError: Cannot read properties of undefined (reading 'total') at CartSummary.vue:42
 ```
 
@@ -143,5 +143,5 @@ Example row, illustrating the schema only — this is a sample and **must not** 
 
 ## Related skills
 
-- `branch-review` — reviewing a diff for defects, rather than investigating a reported one.
-- `session-handoff` — capturing the investigation state when a defect outlives the session.
+- [`/branch-review`](../branch-review/SKILL.md) — reviewing a diff for defects, rather than investigating a reported one.
+- [`/session-handoff`](../session-handoff/SKILL.md) — capturing the investigation state when a defect outlives the session.

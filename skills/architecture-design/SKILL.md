@@ -161,3 +161,9 @@ Report in the user's language:
 - **Respect existing structure.** Don't propose sweeping refactors unrelated to the current goal.
 - **Fallback, don't block.** Missing Agent-Context layers → explore code instead.
 - **Research current docs.** Don't guess framework conventions from memory.
+
+## Related skills
+
+- [`/architecture-review`](../architecture-review/SKILL.md) — audit existing structure against the design and its ADRs.
+- [`/component-design`](../component-design/SKILL.md) — class-level design inside a module once the boundaries are set.
+- [`/sparring`](../sparring/SKILL.md) — challenge the plan before committing to it.

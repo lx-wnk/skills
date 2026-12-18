@@ -22,7 +22,7 @@ The set is versioned together at the repo level (one git tag), not per skill. Do
 | Artifact | Role |
 | --- | --- |
 | `skills.json` | Authoritative, machine-readable manifest (name, description, path, license per skill + repo version). **Committed.** |
-| Git tags `vX.Y.Z` | The version source. Consumers pin a release, e.g. `npx skills add lx-wnk/skills@v0.2.0`. |
+| Git tags `vX.Y.Z` | The version source. Consumers pin a release, e.g. `npx skills add lx-wnk/skills@v0.4.0`. |
 | `outputs/index.md` | Agent-Context `skills/index.md` format. Generated on demand. |
 | `outputs/skills-lock.json` | Agent-Dashboard lock. Generated on demand. |
 
@@ -42,11 +42,11 @@ node scripts/sync-registry.mjs \
   --lock-out  ../Agent-Dashboard/skills-lock.json
 ```
 
-Validation is hard-failing: a bad `name`, a `name` that does not match its directory, a missing field, or a `description` over 1024 characters exits non-zero.
+Validation is hard-failing: a bad `name`, a `name` that does not match its directory, a missing required field (`name`, `description`, `allowed-tools`), a `description` over 1024 characters, or a relative Markdown link in a `SKILL.md` / `references/*.md` that does not resolve exits non-zero. A `description` over 950 characters only warns — front-load the key use case, listings get shortened.
 
 ## Before you open a PR
 
-Requires Node ≥ 20 (matches CI).
+Requires Node ≥ 22 (CI runs Node 24).
 
 ```bash
 npm run sync          # validate frontmatter + regenerate skills.json

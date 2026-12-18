@@ -194,3 +194,9 @@ Output in the user's language:
 - **Severity over volume.** Fewer high-signal findings beat many nitpicks.
 - **Ignore style.** Linters and formatters own formatting.
 - **Fallback, don't block.** Missing context layers → infer from code.
+
+## Related skills
+
+- [`/component-design`](../component-design/SKILL.md) — design or redesign a component after findings.
+- [`/architecture-review`](../architecture-review/SKILL.md) — module boundaries and dependency structure.
+- [`/branch-review`](../branch-review/SKILL.md) — multi-dimension review of a branch diff.

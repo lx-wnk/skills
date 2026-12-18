@@ -7,7 +7,7 @@ description: >-
 
 user-invocable: true
 argument-hint: "[text, file path, or writing task]"
-allowed-tools: "Read Edit Bash(grep *)"
+allowed-tools: "Read Write Edit Bash(grep *)"
 ---
 
 # Natural Writing

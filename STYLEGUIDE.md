@@ -39,7 +39,7 @@ allowed-tools: "Bash(git *) Read Edit"
 
 ### `user-invocable` and `argument-hint`
 
-- If `user-invocable: true`, `argument-hint` is required — even if the skill takes no arguments (then write `""`).
+- If the skill is user-invocable (`user-invocable` defaults to `true`), `argument-hint` is required — even if the skill takes no arguments (then write `""`).
 - The hint is a _hint_, not a contract: it must accept reasonable variations (e.g. a numeric PR ID and a branch name in the same slot if both are valid). Document any positional/flag mix in the body.
 
 ### `allowed-tools`

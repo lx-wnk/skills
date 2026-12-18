@@ -1,7 +1,7 @@
 ---
 name: obsidian
 license: MIT
-description: 'Obsidian vault access via Local REST API using curl — read, search, create, or update notes in the knowledge base. Trigger on ANY of these: user mentions "obsidian", "vault", "knowledge base", "my notes", or "note" in a save/lookup context; user asks to "save", "persist", "document", "note down", or "look up" information; phrases like "note this down", "add this to my knowledge base", "search my notes", "check if I have notes on X", "create a note"; CLAUDE.md says to search or store in Obsidian before/after tasks — do it proactively; starting a task where prior context might exist → search first; mid-task discovery of a non-obvious insight, gotcha, root cause, or workaround → save it; finishing a task with decisions or learnings worth remembering → persist it; something written to CLAUDE.md or project docs → also save it for cross-project search.'
+description: 'Obsidian vault access via Local REST API using curl — read, search, create, or update notes in an Obsidian vault / knowledge base. Use when the user explicitly names Obsidian, "my vault", "my notes", or "my knowledge base", e.g. "search my notes", "check if I have notes on X in Obsidian", "save this to Obsidian", "add this to my knowledge base", "create an Obsidian note", or German "suche in meinen Notizen", "speichere das in Obsidian", "füge das zu meiner Wissensdatenbank hinzu", "gibt es dazu Notizen im Vault". Also use proactively (search before a task, save non-obvious learnings after) but ONLY when CLAUDE.md or the project instructions tell you to search or store in Obsidian. DO NOT trigger for generic "save", "persist", "document", "note down", or "look up" requests that do not name Obsidian, the vault, or the knowledge base.'
 user-invocable: true
 argument-hint: "[search query or note path]"
 allowed-tools: "Bash(curl *)"
@@ -11,13 +11,27 @@ allowed-tools: "Bash(curl *)"
 
 ## When to use this skill
 
-There are three natural moments to reach for Obsidian:
+Use Obsidian when the user asks for it, or when CLAUDE.md / the project instructions say to search or store there — not for generic "save" or "note" requests. When it applies, there are three natural moments:
 
 1. **Before a task** — search for existing context so you don't repeat research or contradict prior decisions
 2. **Mid-task** — when you discover something non-obvious (a hidden bug cause, a framework gotcha, an architecture constraint, a deliberate tradeoff) that would cost future-you to rediscover
 3. **After a task** — persist new learnings, updated project status, or decisions made during the session. After a session with real work, also append a session changelog entry as described in [references/session-changelog.md](references/session-changelog.md)
 
-If something gets written to CLAUDE.md or project documentation, consider whether it also belongs in Obsidian — CLAUDE.md is project-scoped, Obsidian is cross-project and searchable.
+When this applies and something gets written to CLAUDE.md or project documentation, consider whether it also belongs in Obsidian — CLAUDE.md is project-scoped, Obsidian is cross-project and searchable.
+
+---
+
+## Examples
+
+```bash
+# Search the vault
+/obsidian docker port conflicts
+```
+
+```bash
+# Read a specific note
+/obsidian work/Auth-JWT-Setup.md
+```
 
 ---
 

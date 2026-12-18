@@ -29,7 +29,7 @@ Before starting, verify Agent-Context is installed:
 cat .agent-context/.agent-context-version 2>/dev/null
 ```
 
-- If the file **does not exist**: STOP. Tell the user Agent-Context is not initialized and suggest using the `init` skill instead.
+- If the file **does not exist**: STOP. Tell the user Agent-Context is not initialized and suggest `/agent-context-init` instead.
 - If the file **exists**: note the current version and proceed.
 
 ## Update
@@ -78,3 +78,8 @@ Report:
 - Files updated
 - Any new templates created
 - Compatibility warnings (if any)
+
+## Related skills
+
+- [`/agent-context-init`](../agent-context-init/SKILL.md) — first-time setup when `.agent-context/` does not exist yet.
+- [`/session-handoff`](../session-handoff/SKILL.md) — capture end-of-session state for the next session.
