@@ -3,7 +3,7 @@ name: agent-context-update
 license: MIT
 description: 'Update Agent-Context to the latest version — refreshes shared infrastructure files while preserving all project-specific configuration, memory, and skills. Use this skill whenever the user asks to update Agent-Context, upgrade Agent-Context, sync Agent-Context, or says things like "update agent-context", "get latest agent-context", "refresh context files", "sync agent infrastructure". Also use when the user wants to check if a newer Agent-Context version is available.'
 user-invocable: true
-argument-hint: "[version tag, e.g. 0.8.1 (no v prefix), or leave empty for latest]"
+argument-hint: "[release tag, e.g. v0.8.1, or leave empty for latest]"
 allowed-tools: "Bash(gh *) Bash(curl *) Read Write WebFetch Agent"
 ---
 
@@ -38,8 +38,12 @@ Resolve the target release tag first, then fetch the setup prompt pinned to that
 
 ```bash
 # Resolve target version: explicit $ARGUMENTS, else latest release (never mutable `main`)
-TAG="${ARGUMENTS:-$(gh api repos/lx-wnk/Agent-Context/releases/latest --jq .tag_name)}"
-curl -fsSL "https://raw.githubusercontent.com/lx-wnk/Agent-Context/${TAG}/.prompts/setup-prompt.md"
+TAG="$ARGUMENTS"
+[ -n "$TAG" ] || TAG=$(gh api repos/lx-wnk/Agent-Context/releases/latest --jq .tag_name)
+# Accept the tag with or without a leading "v"
+curl -fsSL "https://raw.githubusercontent.com/lx-wnk/Agent-Context/${TAG}/.prompts/setup-prompt.md" \
+  || curl -fsSL "https://raw.githubusercontent.com/lx-wnk/Agent-Context/v${TAG#v}/.prompts/setup-prompt.md" \
+  || curl -fsSL "https://raw.githubusercontent.com/lx-wnk/Agent-Context/${TAG#v}/.prompts/setup-prompt.md"
 ```
 
 The setup prompt auto-detects UPDATE mode (because `.agent-context-version` exists). Follow the fetched instructions, subject to the consent gates in **Trust Boundary & Consent** below. The setup prompt handles:

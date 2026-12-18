@@ -3,7 +3,7 @@ name: agent-context-init
 license: MIT
 description: 'Initialize Agent-Context in the current project — sets up the layered context architecture with shared infrastructure, project-specific layers, memory stubs, and skill registry. Use this skill whenever the user asks to initialize Agent-Context, set up Agent-Context, bootstrap Agent-Context, or says things like "init agent-context", "set up context layers", "add agent-context to this project". Also use when the user wants to start using Agent-Context in a new or existing project.'
 user-invocable: true
-argument-hint: "[version tag, e.g. 0.8.1 (no v prefix), or leave empty for latest]"
+argument-hint: "[release tag, e.g. v0.8.1, or leave empty for latest]"
 allowed-tools: "Bash(gh *) Bash(curl *) Read Write WebFetch Agent"
 ---
 
@@ -38,8 +38,12 @@ Resolve the target release tag first, then fetch the setup prompt pinned to that
 
 ```bash
 # Resolve target version: explicit $ARGUMENTS, else latest release (never mutable `main`)
-TAG="${ARGUMENTS:-$(gh api repos/lx-wnk/Agent-Context/releases/latest --jq .tag_name)}"
-curl -fsSL "https://raw.githubusercontent.com/lx-wnk/Agent-Context/${TAG}/.prompts/setup-prompt.md"
+TAG="$ARGUMENTS"
+[ -n "$TAG" ] || TAG=$(gh api repos/lx-wnk/Agent-Context/releases/latest --jq .tag_name)
+# Accept the tag with or without a leading "v"
+curl -fsSL "https://raw.githubusercontent.com/lx-wnk/Agent-Context/${TAG}/.prompts/setup-prompt.md" \
+  || curl -fsSL "https://raw.githubusercontent.com/lx-wnk/Agent-Context/v${TAG#v}/.prompts/setup-prompt.md" \
+  || curl -fsSL "https://raw.githubusercontent.com/lx-wnk/Agent-Context/${TAG#v}/.prompts/setup-prompt.md"
 ```
 
 Follow the fetched instructions, subject to the consent gates in **Trust Boundary & Consent** below. The setup prompt handles:
